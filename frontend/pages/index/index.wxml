@@ -1,0 +1,114 @@
+<view class="container">
+  <view class="card header-card">
+    <view class="flex flex-align-center">
+      <image class="avatar" src="{{userInfo.avatar_url || '/assets/default-avatar.png'}}" mode="aspectFill"></image>
+      <view class="user-info">
+        <text class="nickname font-bold">{{userInfo.nickname || '探险家'}}</text>
+        <text class="subtitle text-secondary">欢迎来到城市盲盒探险</text>
+      </view>
+    </view>
+    
+    <view class="stats-grid flex flex-between mt-30">
+      <view class="stat-item text-center" bindtap="goToMap">
+        <text class="stat-value font-bold text-primary">{{stats.completed_tasks}}</text>
+        <text class="stat-label text-secondary">完成任务</text>
+      </view>
+      <view class="stat-item text-center">
+        <text class="stat-value font-bold text-primary">{{stats.total_points}}</text>
+        <text class="stat-label text-secondary">获得积分</text>
+      </view>
+      <view class="stat-item text-center" bindtap="goToBadges">
+        <text class="stat-value font-bold text-primary">{{stats.total_badges}}</text>
+        <text class="stat-label text-secondary">收集徽章</text>
+      </view>
+      <view class="stat-item text-center" bindtap="goToStories">
+        <text class="stat-value font-bold text-primary">{{stats.total_fragments}}</text>
+        <text class="stat-label text-secondary">故事碎片</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card blind-box-card" wx:if="{{!activeTask}}">
+    <view class="text-center">
+      <view class="box-container {{boxAnimation ? 'animate' : ''}}" bindtap="openBox">
+        <view class="box">
+          <text class="box-icon">🎁</text>
+        </view>
+      </view>
+      <text class="box-title font-bold font-large">开启城市盲盒</text>
+      <text class="box-desc text-secondary mt-10">探索未知，发现城市的隐藏角落</text>
+      
+      <button class="btn-primary mt-30" bindtap="openBox" loading="{{isLoading}}">
+        立即开启
+      </button>
+    </view>
+  </view>
+
+  <view class="card active-task-card" wx:if="{{activeTask}}">
+    <view class="flex flex-align-center flex-between">
+      <text class="section-title font-bold">进行中的任务</text>
+      <view class="tag tag-{{activeTask.task.task_type}}">
+        {{activeTask.task.task_type === 'exploration' ? '探索' : 
+          activeTask.task.task_type === 'photo' ? '拍照' : 
+          activeTask.task.task_type === 'quiz' ? '答题' : '互动'}}
+      </view>
+    </view>
+    
+    <view class="task-info mt-20" bindtap="goToTaskDetail" data-id="{{activeTask.id}}">
+      <text class="task-title font-bold">{{activeTask.task.title}}</text>
+      <text class="task-desc text-secondary mt-10">{{activeTask.task.description}}</text>
+      
+      <view class="task-meta flex flex-between mt-20">
+        <view class="flex flex-align-center">
+          <text class="icon">📍</text>
+          <text class="meta-text text-secondary">{{activeTask.task.address || '未知地址'}}</text>
+        </view>
+        <view class="flex flex-align-center">
+          <text class="icon">⭐</text>
+          <text class="meta-text text-primary">{{activeTask.task.points}}积分</text>
+        </view>
+      </view>
+    </view>
+    
+    <button class="btn-primary mt-20" bindtap="goToTaskDetail" data-id="{{activeTask.id}}">
+      查看详情
+    </button>
+  </view>
+
+  <view class="card" wx:if="{{nearbyTasks.length > 0}}">
+    <view class="flex flex-align-center flex-between">
+      <text class="section-title font-bold">附近任务</text>
+      <text class="text-primary" bindtap="goToMap">查看地图 ></text>
+    </view>
+    
+    <view class="nearby-tasks mt-20">
+      <view class="nearby-task-item" wx:for="{{nearbyTasks}}" wx:key="id" bindtap="goToTaskDetail" data-id="{{item.id}}">
+        <view class="flex flex-between flex-align-center">
+          <view class="task-brief">
+            <text class="task-name font-bold">{{item.title}}</text>
+            <text class="task-address text-secondary mt-10">{{item.address}}</text>
+          </view>
+          <view class="task-reward text-right">
+            <text class="reward-points text-primary font-bold">{{item.points}}积分</text>
+            <text class="reward-type text-secondary mt-10">{{item.task_type}}</text>
+          </view>
+        </view>
+        <view class="divider" wx:if="{{index < nearbyTasks.length - 1}}"></view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <text class="section-title font-bold">故事碎片</text>
+    <view class="story-preview mt-20">
+      <view class="story-item flex flex-align-center" bindtap="goToStories">
+        <view class="story-icon">📜</view>
+        <view class="story-info flex-1">
+          <text class="story-name font-bold">探索城市历史</text>
+          <text class="story-progress text-secondary mt-10">收集更多故事碎片解锁完整故事</text>
+        </view>
+        <text class="text-secondary">></text>
+      </view>
+    </view>
+  </view>
+</view>

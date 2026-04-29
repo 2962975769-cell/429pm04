@@ -1,0 +1,162 @@
+<view class="container" wx:if="{{userTask}}">
+  <view class="task-header-card">
+    <view class="task-meta flex flex-between flex-align-center">
+      <view class="flex flex-align-center">
+        <view class="status-badge status-{{userTask.status}}">
+          {{userTask.status === 'active' ? '进行中' : 
+            userTask.status === 'completed' ? '已完成' : 
+            userTask.status === 'failed' ? '已失败' : '待开始'}}
+        </view>
+        <view class="tag tag-{{userTask.task.task_type}} ml-20">
+          {{userTask.task.task_type === 'exploration' ? '探索' : 
+            userTask.task.task_type === 'photo' ? '拍照' : 
+            userTask.task.task_type === 'quiz' ? '答题' : '互动'}}
+        </view>
+      </view>
+      <view class="points-badge">
+        <text class="points-text">+{{userTask.task.points}}</text>
+        <text class="points-label">积分</text>
+      </view>
+    </view>
+    
+    <view class="task-title mt-30">
+      <text class="font-bold font-large">{{userTask.task.title}}</text>
+    </view>
+    
+    <view class="task-timer" wx:if="{{userTask.status === 'active' && remainingTime > 0}}">
+      <text class="timer-label">剩余时间</text>
+      <text class="timer-value">{{formatTime(remainingTime)}}</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-header">
+      <text class="section-title font-bold">任务描述</text>
+    </view>
+    <view class="task-description mt-20">
+      <text>{{userTask.task.description}}</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-header">
+      <text class="section-title font-bold">任务位置</text>
+    </view>
+    <view class="location-info mt-20" bindtap="openNavigation">
+      <view class="flex flex-align-start">
+        <text class="location-icon">📍</text>
+        <view class="location-text flex-1">
+          <text class="location-address font-bold">{{userTask.task.address || '未知地址'}}</text>
+          <text class="location-detail text-secondary mt-10">
+            半径 {{userTask.task.radius}}米 范围内
+          </text>
+        </view>
+        <text class="text-primary">导航 ></text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{userTask.task.story_fragment_id}}">
+    <view class="section-header">
+      <text class="section-title font-bold">故事碎片</text>
+    </view>
+    <view class="story-fragment-info mt-20">
+      <view class="story-icon">📜</view>
+      <view class="story-text">
+        <text class="story-title font-bold">完成任务解锁故事碎片</text>
+        <text class="story-desc text-secondary mt-10">收集更多碎片，拼凑完整街区历史</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{userTask.status === 'active'}}">
+    <view class="section-header">
+      <text class="section-title font-bold">完成任务</text>
+    </view>
+    
+    <view class="proof-section mt-20">
+      <view class="proof-image-section">
+        <text class="proof-label">上传图片证明</text>
+        <view class="image-upload-area mt-10">
+          <view class="image-preview" wx:if="{{proofImage}}" bindtap="previewImage">
+            <image src="{{proofImage}}" mode="aspectFill" class="uploaded-image"></image>
+          </view>
+          <view class="upload-placeholder" wx:else bindtap="chooseImage">
+            <text class="upload-icon">📷</text>
+            <text class="upload-text text-secondary mt-10">点击上传图片</text>
+          </view>
+        </view>
+      </view>
+      
+      <view class="proof-text-section mt-30">
+        <text class="proof-label">文字说明（可选）</text>
+        <textarea 
+          class="proof-textarea mt-10" 
+          placeholder="请输入任务完成的描述..." 
+          value="{{proofText}}"
+          bindinput="onProofTextInput"
+          maxlength="200"
+        ></textarea>
+        <view class="text-counter text-right text-secondary mt-10">
+          {{proofText.length}}/200
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{userTask.status === 'completed'}}">
+    <view class="section-header">
+      <text class="section-title font-bold">完成记录</text>
+    </view>
+    <view class="completed-info mt-20">
+      <view class="completed-item" wx:if="{{userTask.proof_image}}">
+        <image src="{{userTask.proof_image}}" mode="aspectFill" class="completed-image"></image>
+      </view>
+      <view class="completed-item" wx:if="{{userTask.proof_text}}">
+        <text class="text-secondary">完成说明：</text>
+        <text>{{userTask.proof_text}}</text>
+      </view>
+      <view class="completed-meta mt-20">
+        <text class="text-secondary">完成时间：{{userTask.completed_at}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="bottom-actions" wx:if="{{userTask.status === 'active'}}">
+    <button class="btn-secondary flex-1" bindtap="giveUpTask">
+      放弃任务
+    </button>
+    <button class="btn-primary flex-1 ml-20" bindtap="showCompleteConfirm">
+      提交完成
+    </button>
+  </view>
+
+  <view class="bottom-actions" wx:if="{{userTask.status === 'completed'}}">
+    <button class="btn-primary" bindtap="openNavigation">
+      查看位置
+    </button>
+  </view>
+
+  <view class="complete-modal" wx:if="{{showCompleteModal}}" bindtap="hideCompleteModal">
+    <view class="modal-content" catchtap="">
+      <view class="modal-header">
+        <text class="modal-title font-bold">确认提交</text>
+      </view>
+      <view class="modal-body mt-20">
+        <text class="text-secondary">请确认您已在任务范围内并完成了任务要求。提交后将无法修改。</text>
+      </view>
+      <view class="modal-actions mt-30 flex flex-between">
+        <button class="btn-secondary flex-1" bindtap="hideCompleteModal">
+          取消
+        </button>
+        <button class="btn-primary flex-1 ml-20" bindtap="submitTask" loading="{{isLoading}}">
+          确认提交
+        </button>
+      </view>
+    </view>
+  </view>
+</view>
+
+<view class="loading" wx:if="{{isLoading && !userTask}}">
+  <text>加载中...</text>
+</view>

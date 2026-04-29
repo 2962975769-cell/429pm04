@@ -1,0 +1,120 @@
+<view class="container">
+  <view class="tab-bar">
+    <view 
+      class="tab-item {{currentTab === 'active' ? 'active' : ''}}" 
+      bindtap="switchTab" 
+      data-tab="active"
+    >
+      <text>进行中</text>
+      <view class="tab-indicator" wx:if="{{currentTab === 'active'}}"></view>
+    </view>
+    <view 
+      class="tab-item {{currentTab === 'completed' ? 'active' : ''}}" 
+      bindtap="switchTab" 
+      data-tab="completed"
+    >
+      <text>已完成</text>
+      <view class="tab-indicator" wx:if="{{currentTab === 'completed'}}"></view>
+    </view>
+  </view>
+
+  <view class="tab-content" wx:if="{{currentTab === 'active'}}">
+    <view class="empty-state" wx:if="{{!activeTask}}">
+      <image src="/assets/empty-task.png" mode="aspectFit"></image>
+      <text>暂无进行中的任务</text>
+      <text class="mt-10">去首页开启盲盒获取新任务吧</text>
+    </view>
+    
+    <view class="task-card card" wx:if="{{activeTask}}" bindtap="goToTaskDetail" data-id="{{activeTask.id}}">
+      <view class="task-header flex flex-between flex-align-center">
+        <view class="flex flex-align-center">
+          <view class="status-badge status-active">进行中</view>
+          <view class="tag tag-{{activeTask.task.task_type}} ml-20">
+            {{activeTask.task.task_type === 'exploration' ? '探索' : 
+              activeTask.task.task_type === 'photo' ? '拍照' : 
+              activeTask.task.task_type === 'quiz' ? '答题' : '互动'}}
+          </view>
+        </view>
+        <text class="text-secondary">></text>
+      </view>
+      
+      <view class="task-body mt-20">
+        <text class="task-title font-bold">{{activeTask.task.title}}</text>
+        <text class="task-desc text-secondary mt-10">{{activeTask.task.description}}</text>
+        
+        <view class="task-meta flex flex-between mt-20">
+          <view class="flex flex-align-center">
+            <text class="icon">📍</text>
+            <text class="meta-text">{{activeTask.task.address}}</text>
+          </view>
+          <view class="flex flex-align-center">
+            <text class="icon">⭐</text>
+            <text class="meta-text text-primary">{{activeTask.task.points}}积分</text>
+          </view>
+        </view>
+      </view>
+      
+      <view class="task-footer mt-20 flex flex-between flex-align-center">
+        <view class="time-info">
+          <text class="text-secondary">开始时间: </text>
+          <text>{{activeTask.started_at}}</text>
+        </view>
+        <button class="btn-primary" size="mini" bindtap="goToTaskDetail" data-id="{{activeTask.id}}">
+          去完成
+        </button>
+      </view>
+    </view>
+  </view>
+
+  <view class="tab-content" wx:if="{{currentTab === 'completed'}}">
+    <view class="empty-state" wx:if="{{completedTasks.length === 0 && !isLoading}}">
+      <image src="/assets/empty-completed.png" mode="aspectFit"></image>
+      <text>暂无已完成的任务</text>
+    </view>
+    
+    <view class="task-list">
+      <view 
+        class="task-item card" 
+        wx:for="{{completedTasks}}" 
+        wx:key="id" 
+        bindtap="goToTaskDetail" 
+        data-id="{{item.id}}"
+      >
+        <view class="task-header flex flex-between flex-align-center">
+          <view class="flex flex-align-center">
+            <view class="status-badge status-completed">已完成</view>
+            <view class="tag tag-{{item.task.task_type}} ml-20">
+              {{item.task.task_type === 'exploration' ? '探索' : 
+                item.task.task_type === 'photo' ? '拍照' : 
+                item.task.task_type === 'quiz' ? '答题' : '互动'}}
+            </view>
+          </view>
+          <text class="text-secondary">></text>
+        </view>
+        
+        <view class="task-body mt-20">
+          <text class="task-title font-bold">{{item.task.title}}</text>
+          
+          <view class="task-meta flex flex-between mt-20">
+            <view class="flex flex-align-center">
+              <text class="icon">📍</text>
+              <text class="meta-text">{{item.task.address}}</text>
+            </view>
+            <view class="flex flex-align-center">
+              <text class="icon">⭐</text>
+              <text class="meta-text text-primary">+{{item.points_earned}}积分</text>
+            </view>
+          </view>
+        </view>
+        
+        <view class="task-footer mt-20">
+          <text class="text-secondary">完成时间: {{item.completed_at}}</text>
+        </view>
+      </view>
+    </view>
+    
+    <view class="loading" wx:if="{{isLoading}}">
+      <text>加载中...</text>
+    </view>
+  </view>
+</view>

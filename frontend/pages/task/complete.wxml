@@ -1,0 +1,87 @@
+<view class="container">
+  <view class="success-header {{showAnimation ? 'show' : ''}}">
+    <view class="success-icon">
+      <text class="icon-text">🎉</text>
+    </view>
+    <text class="success-title font-bold font-large">任务完成！</text>
+    <text class="success-subtitle text-secondary mt-10">恭喜你完成了这次城市探险</text>
+  </view>
+
+  <view class="rewards-section {{showAnimation ? 'show' : ''}}">
+    <view class="section-header">
+      <text class="section-title font-bold">获得奖励</text>
+    </view>
+    
+    <view class="rewards-list mt-20">
+      <view class="reward-item" wx:if="{{rewards.points > 0}}">
+        <view class="reward-icon points-icon">
+          <text class="icon">⭐</text>
+        </view>
+        <view class="reward-info">
+          <text class="reward-name font-bold">积分</text>
+          <text class="reward-value text-primary">+{{rewards.points}}</text>
+        </view>
+      </view>
+      
+      <view class="reward-item" wx:if="{{rewards.story_fragment}}">
+        <view class="reward-icon story-icon">
+          <text class="icon">📜</text>
+        </view>
+        <view class="reward-info">
+          <text class="reward-name font-bold">故事碎片</text>
+          <text class="reward-desc text-secondary">{{rewards.story_fragment.title}}</text>
+        </view>
+        <text class="text-primary" bindtap="goToStories">查看 ></text>
+      </view>
+      
+      <view class="reward-item" wx:if="{{rewards.badge}}">
+        <view class="reward-icon badge-icon badge-{{rewards.badge.rarity}}">
+          <text class="icon">🏆</text>
+        </view>
+        <view class="reward-info">
+          <text class="reward-name font-bold">新徽章</text>
+          <text class="reward-desc text-secondary">{{rewards.badge.name}}</text>
+        </view>
+        <text class="text-primary" bindtap="goToBadges">查看 ></text>
+      </view>
+      
+      <view class="reward-item" wx:if="{{rewards.coupon}}">
+        <view class="reward-icon coupon-icon">
+          <text class="icon">🎫</text>
+        </view>
+        <view class="reward-info">
+          <text class="reward-name font-bold">优惠券</text>
+          <text class="reward-desc text-secondary">{{rewards.coupon.title}}</text>
+        </view>
+        <text class="text-primary" bindtap="goToCoupons">查看 ></text>
+      </view>
+    </view>
+    
+    <view class="no-rewards" wx:if="{{!rewards.points && !rewards.story_fragment && !rewards.badge && !rewards.coupon}}">
+      <text class="text-secondary">暂无额外奖励</text>
+    </view>
+  </view>
+
+  <view class="story-preview {{showAnimation ? 'show' : ''}}" wx:if="{{rewards.story_fragment}}">
+    <view class="section-header">
+      <text class="section-title font-bold">解锁的故事碎片</text>
+    </view>
+    <view class="story-content mt-20">
+      <view class="story-header">
+        <text class="story-fragment-title font-bold">{{rewards.story_fragment.title}}</text>
+      </view>
+      <view class="story-body mt-20">
+        <text class="text-secondary">{{rewards.story_fragment.content}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="bottom-actions {{showAnimation ? 'show' : ''}}">
+    <button class="btn-secondary" bindtap="shareTask">
+      分享给好友
+    </button>
+    <button class="btn-primary ml-20" bindtap="goToHome">
+      继续探险
+    </button>
+  </view>
+</view>
