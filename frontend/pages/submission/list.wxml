@@ -1,0 +1,71 @@
+<view class="container">
+  <view class="page-header">
+    <text class="page-title font-bold">我的投稿</text>
+    <text class="page-subtitle text-secondary">分享你的发现给其他探险家</text>
+  </view>
+
+  <view class="fab-btn" bindtap="goToCreate">
+    <text class="fab-icon">+</text>
+    <text class="fab-text">投稿</text>
+  </view>
+
+  <view class="submissions-list">
+    <view class="empty-state" wx:if="{{submissions.length === 0 && !isLoading}}">
+      <text class="text-secondary">暂无投稿记录</text>
+      <text class="mt-10 text-secondary">点击右下角按钮创建你的第一个投稿</text>
+    </view>
+    
+    <view class="submission-item" wx:for="{{submissions}}" wx:key="id" bindtap="viewSubmissionDetail" data-id="{{item.id}}">
+      <view class="submission-header flex flex-between flex-align-center">
+        <view class="submission-info">
+          <text class="submission-title font-bold">{{item.title}}</text>
+          <view class="flex flex-align-center mt-10">
+            <view class="tag tag-{{item.task_type}}">
+              {{item.task_type === 'exploration' ? '探索' : 
+                item.task_type === 'photo' ? '拍照' : 
+                item.task_type === 'quiz' ? '答题' : '互动'}}
+            </view>
+            <view class="status-badge {{getStatusClass(item.status)}} ml-15">
+              {{getStatusText(item.status)}}
+            </view>
+          </view>
+        </view>
+        <text class="text-secondary">></text>
+      </view>
+      
+      <view class="submission-body mt-20">
+        <text class="submission-desc text-secondary">{{item.description}}</text>
+      </view>
+      
+      <view class="submission-footer flex flex-between mt-20">
+        <view class="flex flex-align-center">
+          <text class="icon">📍</text>
+          <text class="text-secondary ml-10">{{item.address}}</text>
+        </view>
+        <view class="flex flex-align-center">
+          <text class="icon">⏰</text>
+          <text class="text-secondary ml-10">{{item.created_at}}</text>
+        </view>
+      </view>
+      
+      <view class="review-info mt-20" wx:if="{{item.status !== 'pending'}}">
+        <view class="ai-analysis" wx:if="{{item.ai_analysis}}">
+          <text class="analysis-label text-secondary">AI分析：</text>
+          <text class="analysis-content">{{item.ai_analysis}}</text>
+        </view>
+        <view class="review-comment mt-10" wx:if="{{item.review_comment}}">
+          <text class="comment-label text-secondary">审核意见：</text>
+          <text class="comment-content">{{item.review_comment}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="loading" wx:if="{{isLoading}}">
+    <text>加载中...</text>
+  </view>
+  
+  <view class="no-more" wx:if="{{!hasMore && submissions.length > 0}}">
+    <text class="text-secondary">没有更多了</text>
+  </view>
+</view>

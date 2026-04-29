@@ -1,0 +1,78 @@
+<view class="container">
+  <view class="page-header">
+    <text class="page-title font-bold">我的徽章</text>
+    <text class="page-subtitle text-secondary">收集徽章，展示你的探险成就</text>
+  </view>
+
+  <view class="tab-bar">
+    <view 
+      class="tab-item {{currentTab === 'all' ? 'active' : ''}}" 
+      bindtap="switchTab" 
+      data-tab="all"
+    >
+      <text>全部徽章</text>
+      <view class="tab-indicator" wx:if="{{currentTab === 'all'}}"></view>
+    </view>
+    <view 
+      class="tab-item {{currentTab === 'my' ? 'active' : ''}}" 
+      bindtap="switchTab" 
+      data-tab="my"
+    >
+      <text>已解锁</text>
+      <view class="tab-indicator" wx:if="{{currentTab === 'my'}}"></view>
+    </view>
+  </view>
+
+  <view class="badges-grid">
+    <view class="empty-state" wx:if="{{getFilteredBadges().length === 0 && !isLoading}}">
+      <text class="text-secondary">
+        {{currentTab === 'my' ? '暂无已解锁的徽章，快去完成任务吧！' : '暂无徽章数据'}}
+      </text>
+    </view>
+    
+    <view class="badge-item" wx:for="{{getFilteredBadges()}}" wx:key="id" bindtap="goToBadgeDetail" data-id="{{item.id || item.badge_id}}">
+      <view class="badge-card {{item.is_unlocked || isBadgeUnlocked(item.id || item.badge_id) ? 'unlocked' : 'locked'}}">
+        <view class="badge-icon-wrapper">
+          <image 
+            class="badge-icon" 
+            src="{{item.image_url || (item.badge && item.badge.image_url) || '/assets/default-badge.png'}}" 
+            mode="aspectFit"
+          ></image>
+          <view class="rarity-badge badge-{{item.rarity || (item.badge && item.badge.rarity)}}">
+            <text class="rarity-text">{{getBadgeRarityText(item.rarity || (item.badge && item.badge.rarity))}}</text>
+          </view>
+        </view>
+        
+        <view class="badge-info mt-20">
+          <text class="badge-name font-bold">
+            {{item.name || (item.badge && item.badge.name)}}
+          </text>
+          <text class="badge-desc text-secondary mt-10">
+            {{item.description || (item.badge && item.badge.description)}}
+          </text>
+        </view>
+        
+        <view class="badge-progress mt-20" wx:if="{{!item.is_unlocked && !isBadgeUnlocked(item.id)}}">
+          <view class="progress-bar">
+            <view class="progress" style="width: {{item.progress_percentage || 0}}%"></view>
+          </view>
+          <view class="progress-text flex flex-between mt-10">
+            <text class="text-secondary">进度</text>
+            <text class="text-primary">{{item.progress || 0}}/{{item.condition_value || (item.badge && item.badge.condition_value)}}</text>
+          </view>
+        </view>
+        
+        <view class="unlocked-badge mt-20" wx:if="{{item.is_unlocked || isBadgeUnlocked(item.id || item.badge_id)}}">
+          <text class="unlocked-text text-success">✓ 已解锁</text>
+          <text class="unlocked-time text-secondary">
+            {{item.unlocked_at || (item.badge && item.unlocked_at)}}
+          </text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="loading" wx:if="{{isLoading}}">
+    <text>加载中...</text>
+  </view>
+</view>

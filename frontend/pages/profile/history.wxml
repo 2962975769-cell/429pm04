@@ -1,0 +1,63 @@
+<view class="container">
+  <view class="page-header">
+    <text class="page-title font-bold">任务历史</text>
+    <text class="page-subtitle text-secondary">查看你的探险记录</text>
+  </view>
+
+  <view class="history-list">
+    <view class="empty-state" wx:if="{{history.length === 0 && !isLoading}}">
+      <text class="text-secondary">暂无任务历史记录</text>
+      <text class="mt-10 text-secondary">快去完成一些任务吧！</text>
+    </view>
+    
+    <view class="history-item" wx:for="{{history}}" wx:key="id" bindtap="viewTaskDetail" data-id="{{item.id}}">
+      <view class="history-header flex flex-between flex-align-center">
+        <view class="task-info">
+          <view class="flex flex-align-center">
+            <view class="status-badge status-{{item.status}}">
+              {{item.status === 'completed' ? '已完成' : 
+                item.status === 'failed' ? '已失败' : 
+                item.status === 'active' ? '进行中' : '待开始'}}
+            </view>
+            <view class="tag tag-{{item.task.task_type}} ml-20">
+              {{item.task.task_type === 'exploration' ? '探索' : 
+                item.task.task_type === 'photo' ? '拍照' : 
+                item.task.task_type === 'quiz' ? '答题' : '互动'}}
+            </view>
+          </view>
+          <text class="task-title font-bold mt-15">{{item.task.title}}</text>
+        </view>
+        
+        <view class="points-info text-right">
+          <text class="points-value {{item.status === 'completed' ? 'text-primary' : 'text-secondary'}}">
+            {{item.status === 'completed' ? '+' : ''}}{{item.points_earned || item.task.points}}
+          </text>
+          <text class="points-label text-secondary">积分</text>
+        </view>
+      </view>
+      
+      <view class="history-body mt-20">
+        <text class="task-desc text-secondary">{{item.task.description}}</text>
+      </view>
+      
+      <view class="history-footer flex flex-between mt-20">
+        <view class="flex flex-align-center">
+          <text class="icon">📍</text>
+          <text class="text-secondary ml-10">{{item.task.address}}</text>
+        </view>
+        <view class="flex flex-align-center">
+          <text class="icon">⏰</text>
+          <text class="text-secondary ml-10">{{formatDate(item.completed_at || item.started_at)}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="loading" wx:if="{{isLoading}}">
+    <text>加载中...</text>
+  </view>
+  
+  <view class="no-more" wx:if="{{!hasMore && history.length > 0}}">
+    <text class="text-secondary">没有更多了</text>
+  </view>
+</view>

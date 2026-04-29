@@ -1,0 +1,93 @@
+<view class="map-container">
+  <map
+    id="taskMap"
+    class="map"
+    longitude="{{location.longitude}}"
+    latitude="{{location.latitude}}"
+    scale="{{scale}}"
+    markers="{{markers}}"
+    polyline="{{polyline}}"
+    circles="{{circles}}"
+    show-location
+    bindmarkertap="markertap"
+    bindregionchange="regionchange"
+  ></map>
+  
+  <view class="map-controls">
+    <view class="control-btn" bindtap="locateToMe">
+      <text class="control-icon">📍</text>
+    </view>
+  </view>
+  
+  <view class="task-panel {{showTaskPanel ? 'show' : ''}}">
+    <view class="panel-header" bindtap="closeTaskPanel">
+      <view class="panel-drag-handle"></view>
+    </view>
+    
+    <view class="panel-content" wx:if="{{selectedTask}}">
+      <view class="task-detail">
+        <view class="task-header flex flex-between flex-align-center">
+          <text class="task-title font-bold">{{selectedTask.title}}</text>
+          <view class="tag tag-{{selectedTask.task_type}}">
+            {{selectedTask.task_type === 'exploration' ? '探索' : 
+              selectedTask.task_type === 'photo' ? '拍照' : 
+              selectedTask.task_type === 'quiz' ? '答题' : '互动'}}
+          </view>
+        </view>
+        
+        <view class="task-description mt-20">
+          <text class="text-secondary">{{selectedTask.description}}</text>
+        </view>
+        
+        <view class="task-info-grid mt-30">
+          <view class="info-item flex flex-align-center">
+            <text class="info-icon">📍</text>
+            <view class="info-text">
+              <text class="info-label text-secondary">地址</text>
+              <text class="info-value">{{selectedTask.address || '未知地址'}}</text>
+            </view>
+          </view>
+          
+          <view class="info-item flex flex-align-center mt-20">
+            <text class="info-icon">📏</text>
+            <view class="info-text">
+              <text class="info-label text-secondary">完成半径</text>
+              <text class="info-value">{{selectedTask.radius}}米内</text>
+            </view>
+          </view>
+          
+          <view class="info-item flex flex-align-center mt-20">
+            <text class="info-icon">⏱️</text>
+            <view class="info-text">
+              <text class="info-label text-secondary">时限</text>
+              <text class="info-value">{{selectedTask.time_limit / 60}}分钟</text>
+            </view>
+          </view>
+          
+          <view class="info-item flex flex-align-center mt-20">
+            <text class="info-icon">⭐</text>
+            <view class="info-text">
+              <text class="info-label text-secondary">积分</text>
+              <text class="info-value text-primary">{{selectedTask.points}}积分</text>
+            </view>
+          </view>
+        </view>
+        
+        <view class="divider mt-30"></view>
+        
+        <view class="panel-actions mt-20">
+          <button class="btn-secondary flex-1" bindtap="closeTaskPanel">
+            关闭
+          </button>
+          <button class="btn-primary flex-1 ml-20" bindtap="goToTaskDetail">
+            查看详情
+          </button>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <view class="task-count-badge" wx:if="{{nearbyTasks.length > 0}}">
+    <text class="count-text">附近有 {{nearbyTasks.length}} 个任务</text>
+  </view>
+</view>

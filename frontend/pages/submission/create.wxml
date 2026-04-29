@@ -1,0 +1,120 @@
+<view class="container">
+  <view class="page-header">
+    <text class="page-title font-bold">投稿任务</text>
+    <text class="page-subtitle text-secondary">分享你的发现给其他探险家</text>
+  </view>
+
+  <view class="form-section">
+    <view class="form-item">
+      <view class="form-label">
+        <text class="required">*</text>
+        <text>任务标题</text>
+      </view>
+      <input 
+        class="form-input" 
+        placeholder="请输入任务标题（至少5个字）" 
+        value="{{formData.title}}"
+        bindinput="onTitleInput"
+        maxlength="50"
+      />
+      <view class="char-count">
+        <text class="text-secondary">{{formData.title.length}}/50</text>
+      </view>
+    </view>
+    
+    <view class="form-item">
+      <view class="form-label">
+        <text class="required">*</text>
+        <text>任务描述</text>
+      </view>
+      <textarea 
+        class="form-textarea" 
+        placeholder="请详细描述任务内容（至少20个字）"
+        value="{{formData.description}}"
+        bindinput="onDescriptionInput"
+        maxlength="500"
+      />
+      <view class="char-count">
+        <text class="text-secondary">{{formData.description.length}}/500</text>
+      </view>
+    </view>
+    
+    <view class="form-item">
+      <view class="form-label">
+        <text class="required">*</text>
+        <text>任务类型</text>
+      </view>
+      <view class="type-grid">
+        <view 
+          class="type-item {{formData.task_type === item.value ? 'selected' : ''}}" 
+          wx:for="{{taskTypes}}" 
+          wx:key="value"
+          bindtap="selectTaskType"
+          data-type="{{item.value}}"
+        >
+          <text class="type-icon">{{item.icon}}</text>
+          <text class="type-label">{{item.label}}</text>
+        </view>
+      </view>
+    </view>
+    
+    <view class="form-item">
+      <view class="form-label">
+        <text class="required">*</text>
+        <text>任务位置</text>
+      </view>
+      <view class="location-section">
+        <view class="location-display" bindtap="chooseLocation">
+          <view class="location-info" wx:if="{{formData.address}}">
+            <text class="location-icon">📍</text>
+            <view class="location-text">
+              <text class="location-name">{{formData.address}}</text>
+              <text class="location-coord text-secondary mt-5">
+                {{formData.latitude}}, {{formData.longitude}}
+              </text>
+            </view>
+          </view>
+          <view class="location-placeholder" wx:else>
+            <text class="placeholder-icon">📍</text>
+            <text class="placeholder-text text-secondary">点击选择任务位置</text>
+          </view>
+          <text class="text-primary">更换 ></text>
+        </view>
+        
+        <view class="location-hint">
+          <text class="text-secondary">提示：任务将显示在该位置附近，用户需要在指定范围内完成任务</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="tips-section">
+    <view class="tips-header">
+      <text class="tips-icon">💡</text>
+      <text class="tips-title font-bold">投稿提示</text>
+    </view>
+    <view class="tips-list mt-20">
+      <view class="tip-item">
+        <text class="tip-text">1. 任务内容应积极健康，符合社区规范</text>
+      </view>
+      <view class="tip-item mt-10">
+        <text class="tip-text">2. 选择安全的位置，避免危险区域</text>
+      </view>
+      <view class="tip-item mt-10">
+        <text class="tip-text">3. 详细的描述有助于其他探险家理解任务</text>
+      </view>
+      <view class="tip-item mt-10">
+        <text class="tip-text">4. 投稿将经过AI审核，审核通过后加入公共任务池</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="bottom-actions">
+    <button class="btn-secondary flex-1" bindtap="resetForm">
+      重置
+    </button>
+    <button class="btn-primary flex-1 ml-20" bindtap="submitTask" loading="{{isSubmitting}}">
+      提交投稿
+    </button>
+  </view>
+</view>

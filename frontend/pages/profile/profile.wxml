@@ -1,0 +1,130 @@
+<view class="container">
+  <view class="profile-header">
+    <view class="user-info-section">
+      <view class="avatar-container" bindtap="chooseAvatar">
+        <image class="avatar" src="{{userInfo.avatar_url || '/assets/default-avatar.png'}}" mode="aspectFill"></image>
+        <view class="avatar-edit-icon">
+          <text class="icon">📷</text>
+        </view>
+      </view>
+      <view class="user-details" bindtap="editNickname">
+        <text class="nickname font-bold">{{userInfo.nickname || '探险家'}}</text>
+        <text class="edit-hint text-secondary mt-10">点击编辑昵称</text>
+      </view>
+    </view>
+    
+    <view class="stats-grid flex flex-between">
+      <view class="stat-item text-center" bindtap="goToHistory">
+        <text class="stat-value font-bold">{{stats.completed_tasks}}</text>
+        <text class="stat-label text-secondary">完成任务</text>
+      </view>
+      <view class="stat-item text-center">
+        <text class="stat-value font-bold">{{stats.total_points}}</text>
+        <text class="stat-label text-secondary">累计积分</text>
+      </view>
+      <view class="stat-item text-center" bindtap="goToBadges">
+        <text class="stat-value font-bold">{{stats.total_badges}}</text>
+        <text class="stat-label text-secondary">收集徽章</text>
+      </view>
+      <view class="stat-item text-center" bindtap="goToStories">
+        <text class="stat-value font-bold">{{stats.total_fragments}}</text>
+        <text class="stat-label text-secondary">故事碎片</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="menu-section">
+    <view class="menu-group">
+      <view class="menu-item" bindtap="goToBadges">
+        <view class="menu-icon badge-icon">
+          <text class="icon">🏆</text>
+        </view>
+        <view class="menu-info flex-1">
+          <text class="menu-title">我的徽章</text>
+          <text class="menu-desc text-secondary mt-5">{{stats.total_badges}}个已解锁</text>
+        </view>
+        <text class="text-secondary">></text>
+      </view>
+      
+      <view class="menu-item" bindtap="goToStories">
+        <view class="menu-icon story-icon">
+          <text class="icon">📜</text>
+        </view>
+        <view class="menu-info flex-1">
+          <text class="menu-title">故事碎片</text>
+          <text class="menu-desc text-secondary mt-5">{{stats.total_fragments}}个已收集</text>
+        </view>
+        <text class="text-secondary">></text>
+      </view>
+      
+      <view class="menu-item" bindtap="goToCoupons">
+        <view class="menu-icon coupon-icon">
+          <text class="icon">🎫</text>
+        </view>
+        <view class="menu-info flex-1">
+          <text class="menu-title">我的优惠券</text>
+          <text class="menu-desc text-secondary mt-5">查看可用优惠券</text>
+        </view>
+        <text class="text-secondary">></text>
+      </view>
+      
+      <view class="menu-item" bindtap="goToHistory">
+        <view class="menu-icon history-icon">
+          <text class="icon">📋</text>
+        </view>
+        <view class="menu-info flex-1">
+          <text class="menu-title">任务历史</text>
+          <text class="menu-desc text-secondary mt-5">查看所有任务记录</text>
+        </view>
+        <text class="text-secondary">></text>
+      </view>
+    </view>
+    
+    <view class="menu-group mt-20">
+      <view class="menu-item" bindtap="goToCreateSubmission">
+        <view class="menu-icon submit-icon">
+          <text class="icon">✍️</text>
+        </view>
+        <view class="menu-info flex-1">
+          <text class="menu-title">投稿任务</text>
+          <text class="menu-desc text-secondary mt-5">分享你的发现给其他探险家</text>
+        </view>
+        <text class="text-secondary">></text>
+      </view>
+      
+      <view class="menu-item" bindtap="goToSubmissions">
+        <view class="menu-icon my-submit-icon">
+          <text class="icon">📝</text>
+        </view>
+        <view class="menu-info flex-1">
+          <text class="menu-title">我的投稿</text>
+          <text class="menu-desc text-secondary mt-5">查看投稿审核状态</text>
+        </view>
+        <text class="text-secondary">></text>
+      </view>
+    </view>
+    
+    <view class="menu-group mt-20">
+      <view class="menu-item">
+        <view class="menu-icon about-icon">
+          <text class="icon">ℹ️</text>
+        </view>
+        <view class="menu-info flex-1">
+          <text class="menu-title">关于我们</text>
+          <text class="menu-desc text-secondary mt-5">城市盲盒探险 v1.0.0</text>
+        </view>
+        <text class="text-secondary">></text>
+      </view>
+      
+      <view class="menu-item" bindtap="logout">
+        <view class="menu-icon logout-icon">
+          <text class="icon">🚪</text>
+        </view>
+        <view class="menu-info flex-1">
+          <text class="menu-title text-danger">退出登录</text>
+        </view>
+        <text class="text-secondary">></text>
+      </view>
+    </view>
+  </view>
+</view>
