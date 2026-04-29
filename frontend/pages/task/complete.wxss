@@ -1,0 +1,230 @@
+.container {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #4A90D9 0%, #357ABD 50%, #f5f5f5 50%);
+  padding-bottom: 120rpx;
+}
+
+.success-header {
+  text-align: center;
+  padding: 80rpx 40rpx 60rpx;
+  opacity: 0;
+  transform: translateY(30rpx);
+  transition: all 0.5s ease;
+}
+
+.success-header.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.success-icon {
+  width: 160rpx;
+  height: 160rpx;
+  background-color: #ffffff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 40rpx;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.2);
+  animation: bounce 0.6s ease;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.icon-text {
+  font-size: 80rpx;
+}
+
+.success-title {
+  font-size: 44rpx;
+  color: #ffffff;
+  display: block;
+}
+
+.success-subtitle {
+  font-size: 28rpx;
+  color: rgba(255, 255, 255, 0.8);
+  display: block;
+}
+
+.rewards-section {
+  background-color: #ffffff;
+  border-radius: 24rpx;
+  margin: 0 20rpx;
+  padding: 30rpx;
+  opacity: 0;
+  transform: translateY(30rpx);
+  transition: all 0.5s ease 0.2s;
+}
+
+.rewards-section.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.section-title {
+  font-size: 32rpx;
+  color: #333333;
+}
+
+.rewards-list {
+  margin-top: 20rpx;
+}
+
+.reward-item {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.reward-item:last-child {
+  border-bottom: none;
+}
+
+.reward-icon {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+}
+
+.points-icon {
+  background-color: #fff7e6;
+}
+
+.story-icon {
+  background-color: #fffbe6;
+}
+
+.badge-icon {
+  background-color: #f9f0ff;
+}
+
+.badge-icon.badge-common {
+  background-color: #f5f5f5;
+}
+
+.badge-icon.badge-rare {
+  background-color: #e6f7ff;
+}
+
+.badge-icon.badge-epic {
+  background-color: #f9f0ff;
+}
+
+.badge-icon.badge-legendary {
+  background: linear-gradient(135deg, #fff7e6 0%, #ffe6e6 100%);
+}
+
+.coupon-icon {
+  background-color: #fff2e8;
+}
+
+.icon {
+  font-size: 40rpx;
+}
+
+.reward-info {
+  flex: 1;
+}
+
+.reward-name {
+  font-size: 30rpx;
+  color: #333333;
+  display: block;
+}
+
+.reward-value {
+  font-size: 32rpx;
+  font-weight: bold;
+  margin-top: 8rpx;
+}
+
+.reward-desc {
+  font-size: 24rpx;
+  margin-top: 8rpx;
+  display: block;
+}
+
+.no-rewards {
+  text-align: center;
+  padding: 40rpx;
+}
+
+.story-preview {
+  background-color: #ffffff;
+  border-radius: 24rpx;
+  margin: 20rpx;
+  padding: 30rpx;
+  opacity: 0;
+  transform: translateY(30rpx);
+  transition: all 0.5s ease 0.4s;
+}
+
+.story-preview.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.story-content {
+  background-color: #fffbe6;
+  border-radius: 16rpx;
+  padding: 24rpx;
+}
+
+.story-fragment-title {
+  font-size: 30rpx;
+  color: #333333;
+}
+
+.story-body {
+  font-size: 26rpx;
+  line-height: 1.8;
+  color: #666666;
+}
+
+.bottom-actions {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: #ffffff;
+  padding: 20rpx 30rpx;
+  box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.1);
+  display: flex;
+  z-index: 100;
+  opacity: 0;
+  transform: translateY(30rpx);
+  transition: all 0.5s ease 0.6s;
+}
+
+.bottom-actions.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.bottom-actions .btn-primary,
+.bottom-actions .btn-secondary {
+  flex: 1;
+  padding: 28rpx;
+  font-size: 30rpx;
+  margin: 0;
+}
+
+.ml-20 {
+  margin-left: 20rpx;
+}
