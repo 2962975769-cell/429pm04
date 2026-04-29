@@ -58,6 +58,7 @@ Page({
   },
 
   updateMapMarkers(location) {
+    const that = this
     const markers = []
     
     markers.push({

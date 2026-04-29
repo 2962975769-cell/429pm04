@@ -1,0 +1,173 @@
+.page-header {
+  text-align: center;
+  padding: 40rpx 20rpx;
+  margin: -20rpx -20rpx 20rpx -20rpx;
+  background: linear-gradient(135deg, #722ed1 0%, #531dab 100%);
+}
+
+.page-title {
+  font-size: 40rpx;
+  color: #ffffff;
+  display: block;
+}
+
+.page-subtitle {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.8);
+  display: block;
+  margin-top: 10rpx;
+}
+
+.fab-btn {
+  position: fixed;
+  right: 40rpx;
+  bottom: 40rpx;
+  width: 120rpx;
+  height: 120rpx;
+  background: linear-gradient(135deg, #722ed1 0%, #531dab 100%);
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 24rpx rgba(114, 46, 209, 0.4);
+  z-index: 100;
+}
+
+.fab-icon {
+  font-size: 48rpx;
+  color: #ffffff;
+  line-height: 1;
+}
+
+.fab-text {
+  font-size: 22rpx;
+  color: #ffffff;
+  margin-top: 4rpx;
+}
+
+.submissions-list {
+  padding-bottom: 160rpx;
+}
+
+.submission-item {
+  background-color: #ffffff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+
+.submission-header {
+  margin-bottom: 10rpx;
+}
+
+.submission-info {
+  flex: 1;
+}
+
+.submission-title {
+  font-size: 32rpx;
+  color: #333333;
+  display: block;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 6rpx 16rpx;
+  border-radius: 20rpx;
+  font-size: 22rpx;
+  font-weight: 500;
+}
+
+.status-pending {
+  background-color: #fff7e6;
+  color: #faad14;
+}
+
+.status-approved {
+  background-color: #f6ffed;
+  color: #52c41a;
+}
+
+.status-rejected {
+  background-color: #fff2f0;
+  color: #ff4d4f;
+}
+
+.submission-body {
+  padding: 15rpx 0;
+}
+
+.submission-desc {
+  font-size: 26rpx;
+  color: #666666;
+  line-height: 1.6;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.submission-footer {
+  padding-top: 15rpx;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.submission-footer text {
+  font-size: 22rpx;
+}
+
+.icon {
+  font-size: 24rpx;
+}
+
+.review-info {
+  padding: 15rpx;
+  background-color: #fafafa;
+  border-radius: 12rpx;
+  margin-top: 15rpx;
+}
+
+.ai-analysis,
+.review-comment {
+  margin-bottom: 10rpx;
+}
+
+.analysis-label,
+.comment-label {
+  font-size: 22rpx;
+  display: inline-block;
+}
+
+.analysis-content,
+.comment-content {
+  font-size: 24rpx;
+  color: #333333;
+  line-height: 1.5;
+}
+
+.no-more {
+  text-align: center;
+  padding: 30rpx;
+}
+
+.mt-10 {
+  margin-top: 10rpx;
+}
+
+.mt-15 {
+  margin-top: 15rpx;
+}
+
+.mt-20 {
+  margin-top: 20rpx;
+}
+
+.ml-10 {
+  margin-left: 10rpx;
+}
+
+.ml-15 {
+  margin-left: 15rpx;
+}

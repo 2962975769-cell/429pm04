@@ -1,4 +1,4 @@
-from app.models import Badge, UserBadge, UserTask, UserStoryFragment, Story
+from app.models import Badge, UserBadge, UserTask, UserStoryFragment, Story, StoryFragment
 from app import db
 from datetime import datetime
 

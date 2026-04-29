@@ -1,0 +1,109 @@
+<view class="container">
+  <view class="page-header">
+    <text class="page-title font-bold">优惠券</text>
+    <text class="page-subtitle text-secondary">完成任务解锁更多优惠</text>
+  </view>
+
+  <view class="tab-bar">
+    <view 
+      class="tab-item {{currentTab === 'available' ? 'active' : ''}}" 
+      bindtap="switchTab" 
+      data-tab="available"
+    >
+      <text>可领取</text>
+      <view class="tab-indicator" wx:if="{{currentTab === 'available'}}"></view>
+    </view>
+    <view 
+      class="tab-item {{currentTab === 'unused' ? 'active' : ''}}" 
+      bindtap="switchTab" 
+      data-tab="unused"
+    >
+      <text>待使用</text>
+      <view class="tab-indicator" wx:if="{{currentTab === 'unused'}}"></view>
+    </view>
+    <view 
+      class="tab-item {{currentTab === 'used' ? 'active' : ''}}" 
+      bindtap="switchTab" 
+      data-tab="used"
+    >
+      <text>已使用</text>
+      <view class="tab-indicator" wx:if="{{currentTab === 'used'}}"></view>
+    </view>
+  </view>
+
+  <view class="coupons-list">
+    <view class="empty-state" wx:if="{{coupons.length === 0 && !isLoading}}">
+      <text class="text-secondary">
+        {{currentTab === 'available' ? '暂无可用优惠券' : 
+          currentTab === 'unused' ? '暂无待使用的优惠券' : '暂无已使用的优惠券'}}
+      </text>
+    </view>
+    
+    <view class="coupon-card" wx:for="{{coupons}}" wx:key="id">
+      <view class="coupon-left">
+        <view class="discount-section">
+          <text class="discount-value font-bold">{{getDiscountText(currentTab === 'available' ? item : (item.coupon || item))}}</text>
+          <text class="discount-label text-secondary">
+            {{currentTab === 'available' ? item.title : ((item.coupon && item.coupon.title) || item.title)}}
+          </text>
+        </view>
+      </view>
+      
+      <view class="coupon-middle">
+        <view class="circle top-circle"></view>
+        <view class="dashed-line"></view>
+        <view class="circle bottom-circle"></view>
+      </view>
+      
+      <view class="coupon-right">
+        <view class="coupon-info">
+          <text class="merchant-name font-bold">
+            {{currentTab === 'available' ? item.merchant_name : ((item.coupon && item.coupon.merchant_name) || item.merchant_name)}}
+          </text>
+          
+          <view class="coupon-condition mt-10" wx:if="{{currentTab === 'available' ? item.min_spend > 0 : ((item.coupon && item.coupon.min_spend > 0) || item.min_spend > 0)}}">
+            <text class="text-secondary">满{{currentTab === 'available' ? item.min_spend : ((item.coupon && item.coupon.min_spend) || item.min_spend)}}元可用</text>
+          </view>
+          
+          <view class="coupon-valid mt-10">
+            <text class="text-secondary">{{getValidPeriod(currentTab === 'available' ? item : (item.coupon || item))}}</text>
+          </view>
+          
+          <view class="coupon-distance mt-10" wx:if="{{item.distance}}">
+            <text class="text-secondary">距您约{{item.distance}}米</text>
+          </view>
+        </view>
+        
+        <view class="coupon-action mt-20">
+          <button 
+            class="action-btn {{currentTab === 'used' ? 'used' : 'primary'}}" 
+            size="mini"
+            wx:if="{{currentTab === 'available'}}"
+            bindtap="claimCoupon"
+            data-id="{{item.id}}"
+          >
+            立即领取
+          </button>
+          
+          <button 
+            class="action-btn {{item.status === 'used' ? 'used' : 'primary'}}" 
+            size="mini"
+            wx:if="{{currentTab === 'unused'}}"
+            bindtap="useCoupon"
+            data-id="{{item.id}}"
+          >
+            立即使用
+          </button>
+          
+          <view class="used-tag" wx:if="{{currentTab === 'used'}}">
+            <text class="text-secondary">已使用</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="loading" wx:if="{{isLoading}}">
+    <text>加载中...</text>
+  </view>
+</view>
